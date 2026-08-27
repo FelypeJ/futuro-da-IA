@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Um quiz interativo de escolhas morais sobre o avanço da Inteligência Artificial.">
+    <title>Aegis Protocol: O Destino da Inteligência</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Canvas para renderização do fundo estelar animado em 2D -->
+    <canvas id="space-canvas"></canvas>
+
+    <main class="app-container">
+        <!-- Cabeçalho do Quiz -->
+        <header class="quiz-header">
+            <div class="badge">PROTÓTIPO DE SIMULAÇÃO v2.0</div>
+            <h1 class="glitch-title" data-text="PROJETO AEGIS">PROJETO AEGIS</h1>
+            <p class="subtitle">Matriz de Escolhas Éticas em Inteligência Artificial</p>
+            
+            <!-- Barra de Progresso Interativa -->
+            <div class="progress-bar-container" aria-label="Progresso da Simulação">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </header>
+
+        <!-- Card Principal da Simulação -->
+        <section class="simulation-card" id="simulation-card">
+            
+            <!-- Indicador do Nó Atual da Narrativa -->
+            <div class="node-indicator" id="node-indicator">NÓ NARRATIVO: 01/05</div>
+
+            <!-- Caixa com Efeito de Digitação Narrativa -->
+            <article class="narrative-box">
+                <p id="typewriter-text" class="typewriter-text"></p>
+            </article>
+
+            <!-- Grade de Opções e Escolhas -->
+            <div class="choices-grid" id="choices-grid">
+                <!-- Botões gerados dinamicamente via JS -->
+            </div>
+
+            <!-- Painel do Resultado Final (Oculto por padrão) -->
+            <article class="final-report-box hidden" id="final-report">
+                <h2 class="report-title">RELATÓRIO DE IMPACTO ÉTICO</h2>
+                <div class="metrics-container">
+                    <div class="metric">
+                        <span>Utilitarismo:</span>
+                        <div class="metric-bar"><div id="score-util" class="fill"></div></div>
+                    </div>
+                    <div class="metric">
+                        <span>Autonomia Humana:</span>
+                        <div class="metric-bar"><div id="score-auto" class="fill"></div></div>
+                    </div>
+                </div>
+                <p id="report-description" class="report-description"></p>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" id="btn-restart">Reiniciar Simulação</button>
+                    <button class="btn-secondary" id="btn-clear-history">Limpar Histórico</button>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Rodapé do Projeto -->
+        <footer class="quiz-footer">
+            <p>Desenvolvido como simulação educacional avançada. Baseado no curso <em>Funções: criando uma missão sobre IA</em> (Alura).</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
