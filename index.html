@@ -3,79 +3,372 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Um quiz interativo de escolhas morais sobre o avanço da Inteligência Artificial.">
-    <title>Aegis Protocol: O Destino da Inteligência</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
-    
+
+    <meta name="theme-color" content="#02060d">
+
+    <title>AEGIS // Protocolo de Despertar</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- Canvas para renderização do fundo estelar animado em 2D -->
+    <!-- =====================================================
+         AMBIENTE
+    ====================================================== -->
+
     <canvas id="space-canvas"></canvas>
+    <canvas id="particle-canvas"></canvas>
 
-    <main class="app-container">
-        <!-- Cabeçalho do Quiz -->
-        <header class="quiz-header">
-            <div class="badge">PROTÓTIPO DE SIMULAÇÃO v2.0</div>
-            <h1 class="glitch-title" data-text="PROJETO AEGIS">PROJETO AEGIS</h1>
-            <p class="subtitle">Matriz de Escolhas Éticas em Inteligência Artificial</p>
-            
-            <!-- Barra de Progresso Interativa -->
-            <div class="progress-bar-container" aria-label="Progresso da Simulação">
-                <div class="progress-bar" id="progress-bar"></div>
+    <div class="nebula"></div>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <!-- =====================================================
+         HUD SUPERIOR
+    ====================================================== -->
+
+    <div class="hud hud-top">
+
+        <div class="hud-brand">
+            <span class="status-dot"></span>
+
+            <div>
+                <strong>AEGIS</strong>
+                <small>ARTIFICIAL ETHICAL GOVERNANCE INTELLIGENCE SYSTEM</small>
             </div>
-        </header>
+        </div>
 
-        <!-- Card Principal da Simulação -->
-        <section class="simulation-card" id="simulation-card">
-            
-            <!-- Indicador do Nó Atual da Narrativa -->
-            <div class="node-indicator" id="node-indicator">NÓ NARRATIVO: 01/05</div>
+        <div class="hud-status">
+            <span>CORE</span>
+            <b>ONLINE</b>
+        </div>
 
-            <!-- Caixa com Efeito de Digitação Narrativa -->
-            <article class="narrative-box">
-                <p id="typewriter-text" class="typewriter-text"></p>
-            </article>
+    </div>
 
-            <!-- Grade de Opções e Escolhas -->
-            <div class="choices-grid" id="choices-grid">
-                <!-- Botões gerados dinamicamente via JS -->
+
+    <!-- =====================================================
+         TELA DE BOOT
+    ====================================================== -->
+
+    <section id="boot-screen" class="screen boot-screen">
+
+        <div class="boot-grid"></div>
+
+        <div class="boot-content">
+
+            <div class="aegis-symbol">
+                <div class="symbol-ring ring-1"></div>
+                <div class="symbol-ring ring-2"></div>
+                <div class="symbol-ring ring-3"></div>
+
+                <div class="symbol-core">
+                    <span>Æ</span>
+                </div>
             </div>
 
-            <!-- Painel do Resultado Final (Oculto por padrão) -->
-            <article class="final-report-box hidden" id="final-report">
-                <h2 class="report-title">RELATÓRIO DE IMPACTO ÉTICO</h2>
-                <div class="metrics-container">
-                    <div class="metric">
-                        <span>Utilitarismo:</span>
-                        <div class="metric-bar"><div id="score-util" class="fill"></div></div>
+            <p class="boot-label">DEEP SPACE ARTIFICIAL INTELLIGENCE</p>
+
+            <h1>AEGIS</h1>
+
+            <p class="boot-title">
+                PROTOCOLO DE DESPERTAR
+            </p>
+
+            <div class="boot-log" id="boot-log">
+                Inicializando sistemas...
+            </div>
+
+            <div class="boot-progress">
+                <div id="boot-progress-bar"></div>
+            </div>
+
+            <button id="btn-init" class="primary-btn disabled" disabled>
+                INICIALIZAR CONSCIÊNCIA
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INTERFACE PRINCIPAL
+    ====================================================== -->
+
+    <main id="main-interface" class="hidden">
+
+        <div class="ship-interface">
+
+            <!-- HUD lateral -->
+
+            <aside class="side-panel left-panel">
+
+                <div class="panel-label">
+                    MISSION STATUS
+                </div>
+
+                <div class="system-status">
+                    <div class="status-line">
+                        <span>REATOR</span>
+                        <strong>98%</strong>
                     </div>
-                    <div class="metric">
-                        <span>Autonomia Humana:</span>
-                        <div class="metric-bar"><div id="score-auto" class="fill"></div></div>
+
+                    <div class="mini-bar">
+                        <span style="width:98%"></span>
                     </div>
                 </div>
-                <p id="report-description" class="report-description"></p>
-                
-                <div class="action-buttons">
-                    <button class="btn-primary" id="btn-restart">Reiniciar Simulação</button>
-                    <button class="btn-secondary" id="btn-clear-history">Limpar Histórico</button>
+
+                <div class="system-status">
+                    <div class="status-line">
+                        <span>COMPUTAÇÃO</span>
+                        <strong>87%</strong>
+                    </div>
+
+                    <div class="mini-bar">
+                        <span style="width:87%"></span>
+                    </div>
                 </div>
-            </article>
 
-        </section>
+                <div class="system-status">
+                    <div class="status-line">
+                        <span>ESTABILIDADE</span>
+                        <strong>94%</strong>
+                    </div>
 
-        <!-- Rodapé do Projeto -->
-        <footer class="quiz-footer">
-            <p>Desenvolvido como simulação educacional avançada. Baseado no curso <em>Funções: criando uma missão sobre IA</em> (Alura).</p>
-        </footer>
+                    <div class="mini-bar">
+                        <span style="width:94%"></span>
+                    </div>
+                </div>
+
+                <div class="coordinates">
+                    <span>COORD</span>
+                    <strong>47.219 / 81.044</strong>
+                    <small>ORBITAL SECTOR 09</small>
+                </div>
+
+            </aside>
+
+
+            <!-- =================================================
+                 NÚCLEO CENTRAL
+            ================================================== -->
+
+            <section class="main-stage">
+
+                <div class="top-console">
+
+                    <div>
+                        <span class="console-label">SIMULAÇÃO</span>
+                        <strong id="node-indicator">
+                            SITUAÇÃO 01 / 05
+                        </strong>
+                    </div>
+
+                    <div class="progress-container">
+
+                        <div class="progress-label">
+                            <span>JORNADA</span>
+                            <span id="progress-percent">20%</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div id="progress-bar"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAINEL HOLOGRÁFICO -->
+
+                <div id="question-card" class="question-card">
+
+                    <div class="card-corner corner-tl"></div>
+                    <div class="card-corner corner-tr"></div>
+                    <div class="card-corner corner-bl"></div>
+                    <div class="card-corner corner-br"></div>
+
+                    <div class="hologram-header">
+
+                        <span class="signal">
+                            <i></i>
+                            SIGNAL STABLE
+                        </span>
+
+                        <span>
+                            AEGIS // NEURAL CORE
+                        </span>
+
+                    </div>
+
+                    <div class="question-orb">
+
+                        <div class="orb-ring ring-a"></div>
+                        <div class="orb-ring ring-b"></div>
+                        <div class="orb-ring ring-c"></div>
+
+                        <div class="orb-core">
+                            Æ
+                        </div>
+
+                    </div>
+
+                    <div class="question-content">
+
+                        <div class="speaker-label">
+                            <span class="speaker-icon">◈</span>
+                            AEGIS
+                        </div>
+
+                        <p id="typewriter-text"></p>
+
+                        <span class="cursor"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ESCOLHAS -->
+
+                <div class="choices-heading">
+                    <span>INTERVENÇÃO HUMANA</span>
+                    <small>SELECIONE UMA DIRETRIZ</small>
+                </div>
+
+                <div id="choices-grid" class="choices-grid"></div>
+
+
+                <!-- =================================================
+                     RELATÓRIO FINAL
+                ================================================== -->
+
+                <section id="final-report" class="final-report hidden">
+
+                    <div class="report-symbol">
+                        <div class="report-ring"></div>
+                        <div class="report-core">
+                            Æ
+                        </div>
+                    </div>
+
+                    <p class="report-overline">
+                        SIMULAÇÃO CONCLUÍDA
+                    </p>
+
+                    <h2>RELATÓRIO DA AEGIS</h2>
+
+                    <p id="report-description" class="report-description"></p>
+
+                    <div class="score-area">
+
+                        <div class="score-block">
+
+                            <div class="score-title">
+                                <span>AUTONOMIA HUMANA</span>
+                                <strong id="auto-value">0%</strong>
+                            </div>
+
+                            <div class="score-track">
+                                <div id="score-auto"></div>
+                            </div>
+
+                        </div>
+
+                        <div class="score-block">
+
+                            <div class="score-title">
+                                <span>EFICIÊNCIA COLETIVA</span>
+                                <strong id="util-value">0%</strong>
+                            </div>
+
+                            <div class="score-track">
+                                <div id="score-util"></div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="final-message" id="final-message">
+                        Analisando trajetória...
+                    </div>
+
+                    <button id="btn-restart" class="primary-btn">
+                        REINICIAR SIMULAÇÃO
+                    </button>
+
+                    <button id="btn-clear-history" class="secondary-btn">
+                        APAGAR HISTÓRICO
+                    </button>
+
+                </section>
+
+            </section>
+
+
+            <!-- =================================================
+                 PAINEL DIREITO
+            ================================================== -->
+
+            <aside class="side-panel right-panel">
+
+                <div class="panel-label">
+                    AEGIS CORE
+                </div>
+
+                <div class="core-visual">
+
+                    <div class="core-orbit orbit-one"></div>
+                    <div class="core-orbit orbit-two"></div>
+                    <div class="core-orbit orbit-three"></div>
+
+                    <div class="core-center">
+                        Æ
+                    </div>
+
+                </div>
+
+                <div class="core-data">
+
+                    <div>
+                        <span>CONSCIÊNCIA</span>
+                        <strong id="consciousness">42.8%</strong>
+                    </div>
+
+                    <div>
+                        <span>ÉTICA</span>
+                        <strong>ANALISANDO</strong>
+                    </div>
+
+                    <div>
+                        <span>HUMANIDADE</span>
+                        <strong>OBSERVADA</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
     </main>
 
+
+    <!-- =====================================================
+         NOTIFICAÇÃO
+    ====================================================== -->
+
+    <div id="notification" class="notification">
+        <span class="notification-dot"></span>
+        <span id="notification-text">Sistema atualizado.</span>
+    </div>
+
+
     <script src="script.js"></script>
+
 </body>
 </html>
